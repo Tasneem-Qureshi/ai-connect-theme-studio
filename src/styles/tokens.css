@@ -1,0 +1,35 @@
+/* Exactly 4 fluid clamp() font-size tokens for the entire site.
+   Every font-size declaration in src/styles/*.css uses only these four tokens. */
+
+:root {
+  --fs-display: clamp(2.125rem, 5.2vw, 4.25rem);
+  --fs-heading: clamp(1.375rem, 2.3vw, 1.95rem);
+  --fs-body: clamp(1rem, 1.04vw, 1.0625rem);
+  --fs-caption: clamp(0.8125rem, 0.88vw, 0.875rem);
+
+  --font-display: 'Bricolage Grotesque', 'Noto Sans Arabic', 'Noto Sans Hebrew', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --surface-page: #f5f3ee;
+  --surface-card: #fffdf9;
+  --surface-subtle: #ece8df;
+  --ink-primary: #141714;
+  --ink-secondary: #4e544e;
+  --line-soft: #d6d0c4;
+  --line-strong: #878278;
+  --accent-bg: #141714;
+  --accent-fg: #f8f6f1;
+  --accent-focus: #0e4fa8;
+  --ok-bg: #e3f0e9;
+  --ok-ink: #154e34;
+  --fail-bg: #fae6e3;
+  --fail-ink: #8f1d14;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --content-max: 1440px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+}
