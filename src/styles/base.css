@@ -22,6 +22,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.55;
   overflow-x: clip;
+  transition: background-color 260ms var(--ease-out-expo), color 260ms var(--ease-out-expo);
 }
 
 h1,
@@ -79,30 +80,31 @@ select {
   border: 0;
 }
 
-/* Site Header */
+/* Site Header — aligned to the exact same left/right container rails as hero, bands, and footer */
 .site-header {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 40;
+  padding: 0;
+  color: var(--ink-primary);
+  transition: color 260ms var(--ease-out-expo);
+}
+
+.site-header-inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-inline: var(--space-gutter);
+}
+
+.site-header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.1rem var(--space-gutter);
-  transition: color 300ms var(--ease-out-expo);
-}
-
-.site-header[data-hero-theme='light'] {
-  color: #141714;
-}
-
-.site-header[data-hero-theme='dark'] {
-  color: #f4f2ec;
-}
-
-.site-header[data-hero-theme='dark'] :focus-visible {
-  outline-color: #70c7ff;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .brand-link {
@@ -122,17 +124,23 @@ select {
   flex-shrink: 0;
 }
 
-.site-nav {
+.header-actions {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .site-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.9rem;
+  padding: 0 0.85rem;
   border-radius: var(--radius-sm);
   text-decoration: none;
   font-size: var(--fs-caption);
@@ -147,6 +155,37 @@ select {
   }
 }
 
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 110ms ease;
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.theme-toggle-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle-btn:hover {
+    background-color: var(--surface-subtle);
+    border-color: var(--line-strong);
+  }
+}
+
 .menu-toggle {
   display: none;
   align-items: center;
@@ -154,9 +193,10 @@ select {
   min-width: 44px;
   min-height: 44px;
   padding: 0 0.85rem;
-  border: 1px solid currentColor;
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
   font-size: var(--fs-caption);
   font-weight: 600;
   cursor: pointer;
@@ -193,7 +233,9 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 3rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 2rem;
 }
 
 .mobile-menu-close {
@@ -312,16 +354,21 @@ select {
   }
 }
 
-/* Footer */
+/* Footer — outer element is full-width hairline, inner container matches .band rails 1:1 */
 .site-footer {
   border-top: 1px solid var(--line-soft);
-  padding: 3rem var(--space-gutter);
+  padding: 3rem 0;
   background-color: var(--surface-page);
 }
 
-.footer-inner {
+.footer-container {
+  width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
+  padding-inline: var(--space-gutter);
+}
+
+.footer-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 2rem;
@@ -356,8 +403,7 @@ select {
 }
 
 .footer-note {
-  max-width: var(--content-max);
-  margin: 2rem auto 0;
+  margin: 2rem 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line-soft);
   font-size: var(--fs-caption);
@@ -385,8 +431,10 @@ select {
     transform: none;
   }
 
+  body,
   .btn-primary,
   .btn-secondary,
+  .theme-toggle-btn,
   .site-header,
   .site-nav a {
     transition: none;

@@ -33,3 +33,21 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
 }
+
+[data-site-theme='dark'] {
+  --surface-page: #0e1110;
+  --surface-card: #161a18;
+  --surface-subtle: #1f2422;
+  --ink-primary: #f2f0ea;
+  --ink-secondary: #a8afa9;
+  --line-soft: #2c3330;
+  --line-strong: #6f7873;
+  --accent-bg: #f2f0ea;
+  --accent-fg: #111513;
+  --accent-focus: #6ec4ff;
+  --ok-bg: #163326;
+  --ok-ink: #8ce0b5;
+  --fail-bg: #3b1916;
+  --fail-ink: #ff9c91;
+  color-scheme: dark;
+}

@@ -24,7 +24,7 @@ A live design-token workbench for **[TensorPass AI Connect](https://github.com/t
 
 - **Typography:** `Bricolage Grotesque` + `IBM Plex Mono` + `Noto Sans Arabic` + `Noto Sans Hebrew` using **4 fluid `clamp()` font-size tokens** across the entire site.
 - **Visual discipline:** Flat tonal surfaces, hairline borders, zero decorative gradients, zero blurred blobs, zero glassmorphism, and non-clipping reveal motion respecting `prefers-reduced-motion`.
-- **Responsive:** Verified at `1920`, `1440`, `768`, `390`, and `360px` with zero horizontal overflow, full-screen `100svh` hero, focus-trapped mobile navigation dialog, and isolated `dir="ltr"` hex inputs inside RTL contexts.
+- **Responsive:** Verified at `1920`, `1440`, `768`, `390`, and `360px` with zero horizontal overflow, full-screen `100svh` hero, unified Day/Night navbar toggle, aligned container rails across header/hero/bands/footer, focus-trapped mobile navigation dialog, and isolated `dir="ltr"` hex inputs inside RTL contexts.
 
 ## Local development
 

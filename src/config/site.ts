@@ -9,14 +9,6 @@ export function resolveSiteKey(): string {
   return fromEnv || DEFAULT_SITE_KEY;
 }
 
-export interface HeroScene {
-  id: 'paper' | 'blueprint' | 'charcoal';
-  label: string;
-  ariaLabel: string;
-  theme: 'light' | 'dark';
-  caption: string;
-}
-
 export const SITE_CONFIG = {
   brandName: 'AI Connect Studio',
   primaryCta: 'Open the theme studio',
@@ -30,29 +22,6 @@ export const SITE_CONFIG = {
     headline: 'Theme every AI Connect module with verified contrast',
     supporting:
       'Test presets, light and dark modes, and RTL layouts on your own AI account, then copy clean CSS tokens.',
-    scenes: [
-      {
-        id: 'paper',
-        label: '01',
-        ariaLabel: 'Show background 1: Warm daylight drafting grid',
-        theme: 'light',
-        caption: 'Daylight paper',
-      },
-      {
-        id: 'charcoal',
-        label: '02',
-        ariaLabel: 'Show background 2: Low-glare darkroom surface',
-        theme: 'dark',
-        caption: 'Darkroom slate',
-      },
-      {
-        id: 'blueprint',
-        label: '03',
-        ariaLabel: 'Show background 3: Architectural stone ruled sheet',
-        theme: 'light',
-        caption: 'Stone ruled sheet',
-      },
-    ] as HeroScene[],
   },
   comparison: {
     heading: 'Pick the right module for each page slot',

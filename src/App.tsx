@@ -2,8 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AiConnect } from '@tensorpass/aiconnect';
 import { AiConnectProvider } from '@tensorpass/aiconnect-react';
 import type { Locale } from '@tensorpass/aiconnect-react';
-import { resolveSiteKey, SITE_CONFIG } from './config/site.ts';
-import type { HeroScene } from './config/site.ts';
+import { resolveSiteKey } from './config/site.ts';
 import { ContrastMatrix } from './components/ContrastMatrix.tsx';
 import { CssExport } from './components/CssExport.tsx';
 import { Footer } from './components/Footer.tsx';
@@ -47,7 +46,7 @@ function useSystemPrefersDark(): boolean {
 }
 
 export function App() {
-  const [heroSceneId, setHeroSceneId] = useState<HeroScene['id']>('paper');
+  const [siteTheme, setSiteTheme] = useState<'light' | 'dark'>('light');
   const [presetId, setPresetId] = useState<BrandPreset['id']>('atelier');
   const [theme, setTheme] = useState<StudioTheme>('light');
   const [localeCode, setLocaleCode] = useState<Locale>('en');
@@ -63,7 +62,16 @@ export function App() {
   const effectiveMode: 'light' | 'dark' = theme === 'auto' ? (systemDark ? 'dark' : 'light') : theme;
   const activeColors = effectiveMode === 'dark' ? darkTokens : lightTokens;
   const activeLocale = LOCALE_BY_CODE.get(localeCode) ?? STUDIO_LOCALES[0];
-  const activeHeroScene = SITE_CONFIG.hero.scenes.find((scene) => scene.id === heroSceneId) ?? SITE_CONFIG.hero.scenes[0];
+
+  useEffect(() => {
+    document.documentElement.dataset.siteTheme = siteTheme;
+  }, [siteTheme]);
+
+  const toggleSiteTheme = () => {
+    const nextTheme: 'light' | 'dark' = siteTheme === 'light' ? 'dark' : 'light';
+    setSiteTheme(nextTheme);
+    setTheme(nextTheme);
+  };
 
   const client = useMemo(
     () =>
@@ -169,14 +177,10 @@ export function App() {
 
   return (
     <AiConnectProvider client={client} locale={localeCode}>
-      <Header heroTheme={activeHeroScene.theme} />
+      <Header siteTheme={siteTheme} onToggleSiteTheme={toggleSiteTheme} />
 
       <main>
-        <Hero
-          scenes={SITE_CONFIG.hero.scenes}
-          activeSceneId={heroSceneId}
-          onSelectScene={setHeroSceneId}
-        />
+        <Hero siteTheme={siteTheme} />
 
         <section id="studio" className="band" aria-labelledby="studio-heading">
           <div className="band-head">
